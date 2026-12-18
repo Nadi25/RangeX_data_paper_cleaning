@@ -509,7 +509,7 @@ functional_leaf_traits_NOR_23_clean <- functional_leaf_traits_NOR_23_clean |>
 
 
 # save clean file ---------------------------------------------------------
-write.csv(functional_leaf_traits_NOR_23_clean, file = "Data/Data_functional_traits/Clean_LeafTraits/RangeX_clean_LeafTraits_2023_NOR.csv", row.names = FALSE)
+# write.csv(functional_leaf_traits_NOR_23_clean, file = "Data/Data_functional_traits/Clean_LeafTraits/RangeX_clean_LeafTraits_2023_NOR.csv", row.names = FALSE)
 
 traits_clean <- read.csv("Data/Data_functional_traits/Clean_LeafTraits/RangeX_clean_LeafTraits_2023_NOR.csv")
 
