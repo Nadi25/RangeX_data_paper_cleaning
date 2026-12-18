@@ -131,7 +131,8 @@ tomst_24_raw <- tomst_24_raw |>
 tomst_24_raw <- tomst_24_raw |> 
   mutate(VWC = calc_soil_moist(rawsoilmoist = Soilmoisture_raw, 
                                      soil_temp = TMS_T1, 
-                                     soilclass ="silt_loam"))
+                                     soilclass ="silt_loam")) |> 
+  mutate(VWC = if_else(TMS_T1 < 0, NA_real_, VWC))
 
 # rename raw soil moisture into TMS_moist ---------------------------------
 # these are the raw moisture count values
