@@ -34,7 +34,7 @@ write.csv(EnvTMS4, "Data/Data_tomst_loggers/CleanEnvTMS4/RangeX_clean_EnvTMS4_20
 
 
 
-
+d <- read.csv("Data/Data_tomst_loggers/CleanEnvTMS4/RangeX_clean_EnvTMS4_2021-24_NOR.csv")
 
 
 
