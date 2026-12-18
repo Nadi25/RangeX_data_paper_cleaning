@@ -306,7 +306,7 @@ sunrise_down <- read.csv2("Data/Data_tomst_loggers/Sunrise_sundown_Voss_2023.csv
 # fix date
 # separate_wider_delim doesnt work
 sunrise_down <- sunrise_down |> 
-  separate(X...Date, c("Day", "Date"), sep = ",") 
+  separate(Date, c("Day", "Date"), sep = ",") 
 
 sunrise_down <- sunrise_down |> 
   mutate(Date = str_trim(Date),  # Remove extra spaces
