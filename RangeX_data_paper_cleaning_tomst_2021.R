@@ -90,6 +90,13 @@ plot_codes_clean <- plot_codes_clean |>
 tomst_21_raw <- left_join(plot_codes_clean, tomst_data_21, by = "tomst")
 head(tomst_21_raw)
 
+
+# delete values of -100 for TMS_3 -----------------------------------------
+tomst_21_raw <- tomst_21_raw |> 
+  mutate(TMS_T3 = na_if(TMS_T3, -100)) |> 
+  filter(!is.na(date_time))
+
+
 # Add treat_warming and treat_competition columns based on treat ----------
 tomst_21_raw <- tomst_21_raw |> 
   mutate(
@@ -101,7 +108,7 @@ tomst_21_raw <- tomst_21_raw |>
     ),
     treat_competition = case_when(
       site == "hi" & treat %in% c("A", "B") ~ "vege",
-      site == "hi" & treat %in% c("C", "D") ~ "control",
+      site == "hi" & treat %in% c("C", "D") ~ "vege",
       site == "hi" & treat %in% c("E", "F") ~ "bare",
       site == "lo" & treat == "A" ~ "vege",  
       site == "lo" & treat == "B" ~ "bare",
@@ -206,6 +213,9 @@ rx_tomst_21_clean <- tomst_21_clean |>
          TMS_T1, TMS_T2, TMS_T3, 
          TMS_moist, VWC)
 
+
+rx_tomst_21_clean <- rx_tomst_21_clean |> 
+  filter(!is.na(date_time))
 
 # save clean data ---------------------------------------------------------
 write.csv(rx_tomst_21_clean, "Data/Data_tomst_loggers/CleanEnvTMS4/RangeX_clean_EnvTMS4_2021_NOR.csv", row.names = FALSE)
